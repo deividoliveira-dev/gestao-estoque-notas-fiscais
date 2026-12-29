@@ -29,8 +29,9 @@ O workspace também guarda outro projeto. As telas ficam separadas por aplicaç�
 |---|---|
 | Banco (tabelas, packages, triggers, views, dados) | ✅ pronto |
 | Fornecedores: lista (página 10) | ✅ pronta |
-| Fornecedores: ficha (página 11) | ⏳ em andamento |
-| Produtos, notas, revisão, contas a pagar, estoque, painel | ⬜ a fazer |
+| Fornecedores: ficha (página 11) | ✅ pronta e testada |
+| Produtos (páginas 20 e 21) | ⏳ próxima |
+| Notas, revisão, contas a pagar, estoque, painel | ⬜ a fazer |
 | Leitura da foto por IA | ⬜ futuro |
 
 ---
@@ -178,7 +179,8 @@ Os títulos das colunas foram trocados em **Column → Heading**. O lápis abre 
 | `P11_CRIADO_*` e `P11_ATUALIZADO_*` | removidos da tela | quem preenche é a trigger |
 | `P11_CNPJ` | Maximum Length `18` | permite digitar com pontos |
 | `P11_CNPJ` | **Computation** | limpa antes de gravar |
-| `P11_CNPJ` | **Validation** (⏳ a testar) | mostra uma mensagem amigável |
+| `P11_CNPJ` | **Validation** "CNPJ valido" | avisa quando o CNPJ está errado |
+| `P11_CNPJ` | **Validation** "CNPJ ja cadastrado" | avisa quando o fornecedor já existe |
 | `P11_ATIVO` | Select List, valores fixos, padrão `S` | só aceita Sim ou Não |
 | `P11_UF` | Select List, por SQL Query | só aceita estados que existem |
 
@@ -196,6 +198,17 @@ pkg_nf_validacao.cnpj_valido(:P11_CNPJ)
 
 A trigger `FORNECEDOR_BIU` também recusa CNPJ inválido. São duas camadas: a tela avisa de forma amigável, e o banco protege qualquer outra forma de entrada.
 
+**Validation de CNPJ repetido** (Type *No Rows returned*: só passa se a consulta não achar nada), com a mensagem "Já existe um fornecedor com este CNPJ.":
+
+```sql
+select 1
+  from fornecedor
+ where cnpj = pkg_nf_validacao.limpar(:P11_CNPJ)
+   and (:P11_ID is null or id <> :P11_ID)
+```
+
+A última linha ignora a própria ficha na edição. A garantia final é a constraint `FORNECEDOR_CNPJ_UK`.
+
 **Lista de UF:**
 
 ```sql
@@ -207,6 +220,15 @@ select column_value as mostra,
 ```
 
 **O que acontece ao salvar:** Computation limpa → Validation confere → Process grava → trigger valida e preenche a auditoria.
+
+**Testes feitos (29/12/2026), todos com o resultado esperado:**
+
+| Teste | Resultado |
+|---|---|
+| CNPJ com o dígito final errado | mostra "CNPJ inválido" e não salva |
+| Editar e salvar a própria ficha | salva |
+| Cadastrar um CNPJ que já existe | mostra "Já existe um fornecedor" e não salva |
+| Cadastrar um fornecedor novo (Mercado Bom Preço Ltda) | aparece na lista |
 
 ---
 
@@ -255,14 +277,13 @@ select object_name, object_type, status
 
 ## 6. Próximos passos
 
-1. Terminar a ficha do fornecedor e cadastrar um novo
-2. Produtos
-3. Notas com itens e parcelas (sugerir o vencimento pelo prazo padrão)
-4. Revisão: ver inconsistências, aprovar ou rejeitar
-5. Contas a pagar e pagamento
-6. Estoque e painel
-7. Login e permissões
-8. Leitura da foto por IA, com confirmação de uma pessoa
+1. Produtos
+2. Notas com itens e parcelas (sugerir o vencimento pelo prazo padrão)
+3. Revisão: ver inconsistências, aprovar ou rejeitar
+4. Contas a pagar e pagamento
+5. Estoque e painel
+6. Login e permissões
+7. Leitura da foto por IA, com confirmação de uma pessoa
 
 ---
 
