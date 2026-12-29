@@ -13,7 +13,7 @@ begin
   for t in (select table_name from user_tables
              where table_name in ('NF_LOG','ESTOQUE_MOVIMENTO','NF_INCONSISTENCIA','NF_IMPOSTO',
                                   'NF_DUPLICATA','NF_ITEM','NOTA_FISCAL','NF_DOCUMENTO',
-                                  'PRODUTO_FORNECEDOR','PRODUTO','CATEGORIA_DESPESA','FORNECEDOR')) loop
+                                  'PRODUTO_FORNECEDOR','PRODUTO','CATEGORIA_DESPESA','FORNECEDOR','NF_EMPRESA')) loop
     execute immediate 'drop table ' || t.table_name || ' cascade constraints purge';
   end loop;
 

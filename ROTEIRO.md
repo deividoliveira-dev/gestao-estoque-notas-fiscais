@@ -36,7 +36,7 @@ A **foto + IA** é o atalho que agiliza esse cadastro. Ela só entra depois que 
 ---
 
 ## Etapa 2: PL/SQL de validação
-**Script:** [sql/02_pkg_nf_validacao.sql](sql/02_pkg_nf_validacao.sql)
+**Script:** [sql/02a_validacao_spec.sql](sql/02a_validacao_spec.sql) e [sql/02b_validacao_body.sql](sql/02b_validacao_body.sql)
 
 **Estudar**
 - Package spec × body; funções privadas (só no body)
@@ -56,7 +56,7 @@ A **foto + IA** é o atalho que agiliza esse cadastro. Ela só entra depois que 
 ---
 
 ## Etapa 3: Processo e transações
-**Script:** [sql/03_pkg_nf_processo.sql](sql/03_pkg_nf_processo.sql)
+**Script:** [sql/03a_processo_spec.sql](sql/03a_processo_spec.sql) e [sql/03b_processo_body.sql](sql/03b_processo_body.sql)
 
 **Estudar**
 - Máquina de estados: RASCUNHO → EM_REVISAO → APROVADA / REJEITADA / CANCELADA
@@ -72,7 +72,7 @@ A **foto + IA** é o atalho que agiliza esse cadastro. Ela só entra depois que 
 ---
 
 ## Etapa 4: Triggers e views
-**Script:** [sql/04_triggers_views.sql](sql/04_triggers_views.sql)
+**Script:** [sql/04a_triggers.sql](sql/04a_triggers.sql) e [sql/04b_views.sql](sql/04b_views.sql)
 
 **Estudar**
 - Trigger de linha × trigger de comando (`estoque_movimento_bud` não tem `for each row`)

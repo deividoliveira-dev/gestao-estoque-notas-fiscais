@@ -15,6 +15,7 @@ declare
   f_papelaria number; f_technova number; f_distrib number; f_alfa number;
   l_cnpj_pap varchar2(14); l_cnpj_tec varchar2(14);
   l_cnpj_dis varchar2(14); l_cnpj_alf varchar2(14);
+  l_cnpj_emp varchar2(14);  -- nossa empresa (destinatário das notas)
   -- produtos
   p_papel number; p_caneta number; p_note number; p_monitor number;
   p_deterg number; p_desinf number; p_toalha number;
@@ -45,10 +46,13 @@ begin
   -- -------------------------------------------------------------------
   -- Fornecedores (o último usa o novo CNPJ alfanumérico)
   -- -------------------------------------------------------------------
+  l_cnpj_emp := cnpj('556677880001');
   l_cnpj_pap := cnpj('112223330001');
   l_cnpj_tec := cnpj('457812960001');
   l_cnpj_dis := cnpj('903456120001');
   l_cnpj_alf := cnpj('12ABC34501DE');
+
+  insert into nf_empresa (cnpj, razao_social) values (l_cnpj_emp, 'Atacado e Venda Ltda');
 
   insert into fornecedor (cnpj, razao_social, nome_fantasia, uf, email, prazo_padrao_dias)
   values (l_cnpj_pap, 'Papelaria Horizonte Ltda', 'Horizonte Papéis', 'SP', 'financeiro@horizonte.exemplo', 30)
@@ -167,6 +171,9 @@ begin
   values (n4, 1, 'LIC-ERP-ANUAL', 'LICENCA ANUAL SISTEMA DE GESTAO', 'UN', 1, 2400.00, 2400.00);
 
   insert into nf_duplicata (nota_id, numero_parcela, data_vencimento, valor) values (n4, 1, trunc(sysdate) + 5, 2400.00);
+
+  -- todas as notas foram emitidas para a nossa empresa
+  update nota_fiscal set cnpj_destinatario = l_cnpj_emp where id in (n1, n2, n3, n4);
 
   -- -------------------------------------------------------------------
   -- Fluxo: revisão -> aprovação -> estoque -> pagamento -> saída
